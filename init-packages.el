@@ -98,7 +98,7 @@
  'tide
  'unicode-fonts
  'vimish-fold
- 'vterm ; required for claude-code.el
+ ;'vterm ; required for claude-code.el ; disabled as i get an 404 error
  'wgrep
  'wgrep-helm
  'with-editor
@@ -274,6 +274,12 @@
 (global-set-key (kbd "<C-S-right>")  'buf-move-right)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; javascript
+;; alread default for js but activate it for node module files too
+(add-to-list 'auto-mode-alist '("\\.mjs$" . javascript-mode))
+(add-to-list 'auto-mode-alist '("\\.cjs$" . javascript-mode))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Flycheck
 (require 'flycheck)
 
@@ -296,7 +302,7 @@
 (require 'rust-mode)
 
 ;; Load rust-mode when you open `.rs` files
-(add-to-list 'auto-mode-alist '("\\.rs\\'" . rust-mode))
+(add-to-list 'auto-mode-alist '("\\.rs$" . rust-mode))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Racer (https://github.com/phildawes/racer)

@@ -95,17 +95,7 @@
  '(org-agenda-files '("~/org/admin-journal.org" "~/org/notes.org"))
  '(org-outline-path-complete-in-steps nil)
  '(org-refile-use-outline-path t)
- '(package-selected-packages
-   '(ac-cider ace-jump-mode all-the-icons auto-highlight-symbol autopair bm
-              browse-kill-ring buffer-move claude-code coffee-mode color-theme
-              company-racer csharp-mode default-text-scale dockerfile-mode egg
-              elm-mode flycheck-rust flymake-python-pyflakes go-mode
-              haskell-mode helm-dash helm-projectile helm-swoop
-              highlight-symbol json-snatcher magit magit-popup markdown-mode+
-              multiple-cursors neotree nyan-mode php-mode pkg-info prettier
-              racer scss-mode shackle smartparens sql-indent sr-speedbar
-              string-inflection tabbar tagedit tide unicode-fonts vimish-fold
-              vterm vue-mode wgrep-helm yaml-mode yasnippet))
+ '(package-selected-packages nil)
  '(package-vc-selected-packages
    '((claude-code :url "https://github.com/stevemolitor/claude-code.el")))
  '(prettier-enabled-parsers
