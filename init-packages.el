@@ -238,7 +238,7 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Projectile - Project Interaction Library
 ;; https://github.com/bbatsov/projectile
-(projectile-global-mode)
+(projectile-mode +1)
 (setq projectile-switch-project-action 'helm-projectile)
 (define-key projectile-mode-map (kbd "C-c p") 'projectile-command-map)
 
