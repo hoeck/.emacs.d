@@ -34,7 +34,6 @@
  'async
  'auto-complete
  'auto-highlight-symbol
- 'autopair
  'bm
  'browse-kill-ring
  'buffer-move
@@ -44,8 +43,6 @@
  'color-theme
  ;; 'color-theme-railscasts
  'company
- 'company-racer
- 'csharp-mode
  'dash
  'default-text-scale
  'deferred
@@ -54,15 +51,12 @@
  'epl
  'f
  'flycheck
- 'flycheck-rust
  'flymake-easy
- 'flymake-python-pyflakes
  'git-commit
  'go-mode
  'haskell-mode
  'helm
  'helm-core
- 'helm-dash
  'helm-projectile
  ;; 'helm-swoop
  'highlight-symbol
@@ -71,39 +65,29 @@
  'magit
  'magit-popup
  'markdown-mode
- 'markdown-mode+
  ;; 'minimap
  'multiple-cursors
  'neotree
  'nyan-mode
- 'php-mode
- 'pkg-info
  'popup
  'prettier ;; https://github.com/jscheid/prettier.el
  'projectile
  ;; 'queue -- obsolete?
- 'racer
  'rust-mode
  's
  ;; 'scala-mode2
- 'scss-mode
  'seq
  'shackle
  'smartparens
  'spinner
- 'sql-indent
- 'sr-speedbar
- 'tabbar
  'tagedit
  'tide
  'unicode-fonts
  'vimish-fold
- ;'vterm ; required for claude-code.el ; disabled as i get an 404 error
  'wgrep
  'wgrep-helm
  'with-editor
- 'yaml-mode
- 'yasnippet)
+ 'yaml-mode)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; visual bookmark mode
@@ -523,27 +507,3 @@
        mode-line-modes
        mode-line-end-spaces
        mode-line-position))
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;; claude-code.el
-;; - using https://github.com/musistudio/claude-code-router as a proxy
-;;   start via `ccr start`, configure via `ccr ui`
-;; - ccr credentials come via ANTHROPIC_BASE_URL and ANTHROPIC_API_KEY which
-;;   are defined in .bashrc so the `claude` command can pick them up
-(use-package claude-code :ensure t
-  ;; not available on melpa, only via direct git download
-  ;; should use a depth of 1 as the repo is pretty large but I have no idea
-  ;; how to tell this to `vc`
-  :vc (:url "https://github.com/stevemolitor/claude-code.el" :rev :newest)
-  :config
-  ;; optional IDE integration with Monet
-  ;; (add-hook 'claude-code-process-environment-functions #'monet-start-server-function)
-  ;; (monet-mode 1)
-
-  (claude-code-mode)
-  :bind-keymap ("C-c c" . claude-code-command-map)
-
-  ;; Optionally define a repeat map so that "M" will cycle thru Claude auto-accept/plan/confirm modes after invoking claude-code-cycle-mode / C-c M.
-  ;; :bind
-  ;; (:repeat-map my-claude-code-map ("M" . claude-code-cycle-mode))
-  )

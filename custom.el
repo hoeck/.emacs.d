@@ -47,7 +47,8 @@
               ruby ruby-jruby rust sass scala scala-scalastyle scss-lint scss
               sh-bash sh-posix-dash sh-posix-bash sh-zsh sh-shellcheck slim
               sql-sqlint tex-chktex tex-lacheck texinfo verilog-verilator
-              xml-xmlstarlet xml-xmllint yaml-jsyaml yaml-ruby))
+              xml-xmlstarlet xml-xmllint yaml-jsyaml yaml-ruby typescript-tide
+              tsx-tide))
  '(flycheck-coffee-coffeelint-executable "/home/erik/heavygoods/node_modules/.bin/coffeelint")
  '(flycheck-disabled-checkers '(javascript-jshint javascript-jscs))
  '(flycheck-eslintrc ".eslintrc")
@@ -67,7 +68,7 @@
                             turn-on-haskell-indent))
  '(helm-buffer-details-flag nil)
  '(helm-candidate-number-limit 500)
- '(helm-mm-matching-method 'multi2)
+ '(helm-mm-matching-method 'multi2 t)
  '(helm-move-to-line-cycle-in-source t)
  '(highlight-symbol-idle-delay 0.3)
  '(ido-default-buffer-method 'selected-window)
@@ -82,6 +83,7 @@
  '(neo-confirm-kill-buffers-for-files-in-directory 'off-p)
  '(neo-cwd-line-style 'button)
  '(neo-dont-be-alone t)
+ '(neo-hidden-regexp-list '("node_modules" "dist" "\\.turbo$"))
  '(neo-keymap-style 'concise)
  '(neo-show-hidden-files t)
  '(neo-smart-open t)
@@ -95,7 +97,13 @@
  '(org-agenda-files '("~/org/admin-journal.org" "~/org/notes.org"))
  '(org-outline-path-complete-in-steps nil)
  '(org-refile-use-outline-path t)
- '(package-selected-packages nil)
+ '(package-selected-packages
+   '(ace-jump-mode all-the-icons auto-highlight-symbol bm browse-kill-ring
+                   buffer-move default-text-scale dockerfile-mode go-mode
+                   haskell-mode helm-projectile highlight-symbol magit
+                   magit-popup multiple-cursors neotree nyan-mode prettier
+                   shackle smartparens string-inflection tide transient
+                   unicode-fonts vimish-fold wgrep-helm yaml-mode))
  '(package-vc-selected-packages
    '((claude-code :url "https://github.com/stevemolitor/claude-code.el")))
  '(prettier-enabled-parsers
@@ -146,7 +154,7 @@
    '(:includeCompletionsForModuleExports nil :includeCompletionsWithInsertText t
                                          :allowTextChangesInNewFiles t))
  '(tramp-auto-save-directory "~/.emacs.d/tramp_backups")
- '(uniquify-after-kill-buffer-p nil)
+ '(uniquify-after-kill-buffer-flag nil)
  '(uniquify-buffer-name-style 'forward nil (uniquify))
  '(uniquify-min-dir-content 1))
 
