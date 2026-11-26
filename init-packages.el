@@ -44,7 +44,6 @@
  ;; 'color-theme-railscasts
  'company
  'dash
- 'default-text-scale
  'deferred
  'dockerfile-mode
  'egg
@@ -355,11 +354,14 @@
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; scaling text like a browser *for all buffers*
-(require 'default-text-scale)
+;;; used to be the default-text-scale elpa module
+;;; now built into emacs
 
-(global-set-key (kbd "C-+") 'default-text-scale-increase)
-(global-set-key (kbd "C--") 'default-text-scale-decrease)
-;; (global-set-key (kbd "C-0") (lambda () (interactive) (default-text-scale-set 0))) TODO: provide a patch to https://github.com/purcell/default-text-scale/blob/master/default-text-scale.el
+;; by default mapped to C-x C-M-[-+0]
+;; global-text-scale-adjust uses the last pressed key to determine what to do
+(global-set-key (kbd "C--") #'global-text-scale-adjust)
+(global-set-key (kbd "C-+") #'global-text-scale-adjust)
+(global-set-key (kbd "C-0") #'global-text-scale-adjust)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; smartparens
