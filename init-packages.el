@@ -56,7 +56,6 @@
  'helm-core
  'helm-projectile
  ;; 'helm-swoop
- 'highlight-symbol
  ;; 'idle-highlight
  'let-alist
 
@@ -276,6 +275,7 @@
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Highlight Symbol Mode
+;; vendorized in ./lisp/highlight-symbol.el bc of emacs lexical binding changes
 (require 'highlight-symbol)
 
 (global-set-key (kbd "M-n") 'highlight-symbol-next)
