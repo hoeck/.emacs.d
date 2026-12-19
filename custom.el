@@ -163,7 +163,7 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(default ((t (:inherit nil :stipple nil :background "RGB:FFFF/EAF6/CB8B" :foreground "black" :inverse-video nil :box nil :strike-through nil :overline nil :underline nil :slant normal :weight normal :height 95 :width normal :family "Source Code Pro"))))
+ '(default ((t (:inherit nil :stipple nil :background "#FFFFEAF6CB8B" :foreground "black" :inverse-video nil :box nil :strike-through nil :overline nil :underline nil :slant normal :weight normal :height 95 :width normal :family "Source Code Pro"))))
  '(bm-face ((t (:background "burlywood1" :box (:line-width 1 :color "dark orange") :slant normal))))
  '(diff-added ((t (:inherit diff-changed :foreground "darkgreen"))))
  '(diff-changed ((nil (:foreground "red"))))
@@ -175,7 +175,7 @@
  '(font-lock-function-name-face ((t (:foreground "MediumBlue" :weight bold))))
  '(font-lock-keyword-face ((t (:foreground "CornflowerBlue" :weight bold))))
  '(font-lock-variable-name-face ((t (:foreground "saddlebrown"))))
- '(fringe ((t (:background "RGB:EFFF/DAF6/AB8B"))))
+ '(fringe ((t (:background "#EFFFDAF6AB8B"))))
  '(idle-highlight ((t (:inherit nil :background "PeachPuff2"))))
  '(mode-line ((((class color) (min-colors 88)) (:background "grey90" :foreground "black" :box (:line-width -1 :color "grey75")))))
  '(mode-line-inactive ((default (:inherit mode-line)) (((class color) (min-colors 88) (background light)) (:background "grey75" :foreground "grey20" :box (:line-width -1 :style released-button) :weight light))))
