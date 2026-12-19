@@ -1,3 +1,4 @@
+;;;  -*- lexical-binding: t; -*-
 ;;;
 ;;; package-specific customizations which are loaded after pacakge-initialize
 ;;;

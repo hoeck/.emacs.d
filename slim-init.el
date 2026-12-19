@@ -1,4 +1,4 @@
-;;; Load init.el with the slim-init parameter set to t.
+;;; Load init.el with the slim-init parameter set to t.  -*- lexical-binding: t; -*-
 ;;;
 ;;; This allows me using emacs as a GIT_EDITOR with my normal customizations
 ;;; set (font-lock, certain keys, ...) but without the long startup overhead.

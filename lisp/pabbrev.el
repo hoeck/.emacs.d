@@ -1,4 +1,4 @@
-;; pabbrev.el --- Predictive abbreviation expansion
+;; pabbrev.el --- Predictive abbreviation expansion  -*- lexical-binding: t; -*-
 
 ;; Version: 2.0
 

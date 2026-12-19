@@ -1,4 +1,4 @@
-;;; breadcrumb.el --- Breadcrumb.  Set breadcrumb bookmarks and jump to them.
+;;; breadcrumb.el --- Breadcrumb.  Set breadcrumb bookmarks and jump to them.  -*- lexical-binding: t; -*-
 ;;
 ;; Copyright (C) 2004-2008 William W. Wong
 ;;

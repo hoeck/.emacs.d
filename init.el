@@ -1,4 +1,4 @@
-;;; folklore: initially taken from my first linux distro:
+;;; folklore: initially taken from my first linux distro:  -*- lexical-binding: t; -*-
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; File name: ` ~/.xemacs/init.el '
 ;;; ---------------------
