@@ -78,6 +78,7 @@
  '(ipython-command "ipython")
  '(js-indent-level 2)
  '(list-matching-lines-default-context-lines 1)
+ '(lsp-clients-tsgo-path "tsc")
  '(neo-confirm-change-root 'off-p)
  '(neo-confirm-create-directory 'off-p)
  '(neo-confirm-create-file 'off-p)
@@ -99,11 +100,13 @@
  '(org-outline-path-complete-in-steps nil)
  '(org-refile-use-outline-path t)
  '(package-selected-packages
-   '(ace-jump-mode all-the-icons auto-highlight-symbol bm browse-kill-ring
-                   buffer-move default-text-scale dockerfile-mode go-mode
-                   haskell-mode helm-projectile highlight-symbol magit
-                   magit-popup multiple-cursors neotree nyan-mode prettier
-                   shackle smartparens string-inflection tide transient
+   '(ace-jump-mode all-the-icons auto-complete auto-highlight-symbol bm
+                   browse-kill-ring buffer-move clojure-mode color-theme
+                   company deferred dockerfile-mode egg epl flycheck
+                   flymake-easy go-mode haskell-mode helm-lsp helm-projectile
+                   lsp-mode lsp-ui magit magit-popup markdown-mode
+                   multiple-cursors neotree nyan-mode prettier shackle
+                   smartparens string-inflection tagedit transient
                    unicode-fonts vimish-fold wgrep-helm yaml-mode))
  '(package-vc-selected-packages
    '((claude-code :url "https://github.com/stevemolitor/claude-code.el")))

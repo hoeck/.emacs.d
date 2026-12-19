@@ -40,9 +40,7 @@
  'buffer-move
  'clojure-mode
  ;; 'clojurescript-mode
- 'coffee-mode
  'color-theme
- ;; 'color-theme-railscasts
  'company
  'dash
  'deferred
@@ -52,7 +50,6 @@
  'f
  'flycheck
  'flymake-easy
- 'git-commit
  'go-mode
  'haskell-mode
  'helm
@@ -62,6 +59,10 @@
  'highlight-symbol
  ;; 'idle-highlight
  'let-alist
+
+ 'lsp-mode
+ 'lsp-ui
+
  'magit
  'magit-popup
  'markdown-mode
@@ -73,7 +74,6 @@
  'prettier ;; https://github.com/jscheid/prettier.el
  'projectile
  ;; 'queue -- obsolete?
- 'rust-mode
  's
  ;; 'scala-mode2
  'seq
@@ -81,7 +81,7 @@
  'smartparens
  'spinner
  'tagedit
- 'tide
+ ;; 'tide - trying to use lsp mode with tsc 7.1
  'unicode-fonts
  'vimish-fold
  'wgrep
@@ -275,39 +275,11 @@
 (add-hook 'flycheck-mode-hook #'use-eslint-from-node-modules)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; rust-mode
-(require 'rust-mode)
-
-;; Load rust-mode when you open `.rs` files
-(add-to-list 'auto-mode-alist '("\\.rs$" . rust-mode))
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Racer (https://github.com/phildawes/racer)
-;; Rust auto completion
-(require 'racer)
-(require 'company-racer)
-
-;; Set path to racer binary
-;; (build and install by cloning the racer git reboot and using cargo build)
-(setq racer-cmd "/home/eriksoehnel/src/racer/target/release/racer")
-
-;; Set path to rust src directory
-(setq racer-rust-src-path "/home/eriksoehnel/src/rustc-1.3.0/src")
-
-;; Setting up configurations when you load rust-mode
-(add-hook 'rust-mode-hook #'racer-mode)
-(add-hook 'racer-mode-hook #'eldoc-mode)
-
-(add-hook 'racer-mode-hook #'company-mode)
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Highlight Symbol Mode
 (require 'highlight-symbol)
 
 (global-set-key (kbd "M-n") 'highlight-symbol-next)
 (global-set-key (kbd "M-p") 'highlight-symbol-prev)
-
-(add-hook 'js-mode-hook 'highlight-symbol-mode)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; neotree global commands
@@ -416,35 +388,34 @@
 (add-to-list 'prettier-major-mode-parsers
              `(js-json-mode . ,(cdr (assoc 'json-mode prettier-major-mode-parsers))))
 
-
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; tide (typescript ide) mode
-(require 'tide)
-
-;; aligns annotation to the right hand side
-(setq company-tooltip-align-annotations t)
-
-;; formats the buffer before saving
-;; (add-hook 'before-save-hook 'tide-format-before-save) ;; disabled for now
-
-(defun setup-tide-mode ()
-  (interactive)
-  (tide-setup)
-  (flycheck-mode +1)
-  (prettier-mode +1)
-  (setq flycheck-check-syntax-automatically '(save mode-enabled))
-  (eldoc-mode +1)
-  (tide-hl-identifier-mode +1)
-  (company-mode +1))
-
-;; hook on treesitter typescript modes
-(add-hook 'typescript-ts-mode-hook #'setup-tide-mode)
-(add-hook 'tsx-ts-mode-hook #'setup-tide-mode)
-
-;; put tslint as the last one into the chain of fly-checkers, but only if
-;; compilation did not produce any warnings
-(flycheck-add-next-checker 'tsx-tide '(warning . javascript-eslint))
-(flycheck-add-next-checker 'typescript-tide '(warning . javascript-eslint))
+;; (require 'tide)
+;;
+;; ;; aligns annotation to the right hand side
+;; (setq company-tooltip-align-annotations t)
+;;
+;; ;; formats the buffer before saving
+;; ;; (add-hook 'before-save-hook 'tide-format-before-save) ;; disabled for now
+;;
+;; (defun setup-tide-mode ()
+;;   (interactive)
+;;   (tide-setup)
+;;   (flycheck-mode +1)
+;;   (prettier-mode +1)
+;;   (setq flycheck-check-syntax-automatically '(save mode-enabled))
+;;   (eldoc-mode +1)
+;;   (tide-hl-identifier-mode +1)
+;;   (company-mode +1))
+;;
+;; ;; hook on treesitter typescript modes
+;; (add-hook 'typescript-ts-mode-hook #'setup-tide-mode)
+;; (add-hook 'tsx-ts-mode-hook #'setup-tide-mode)
+;;
+;; ;; put tslint as the last one into the chain of fly-checkers, but only if
+;; ;; compilation did not produce any warnings
+;; (flycheck-add-next-checker 'tsx-tide '(warning . javascript-eslint))
+;; (flycheck-add-next-checker 'typescript-tide '(warning . javascript-eslint))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; sensible unique buffer names
@@ -503,3 +474,23 @@
        mode-line-modes
        mode-line-end-spaces
        mode-line-position))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; lsp-mode
+(require 'lsp-mode)
+
+;; requires `npm install -g typescript@beta` for TS 7.1 to be installed globally
+(lsp-register-client
+ (make-lsp-client
+  :new-connection (lsp-stdio-connection '("tsc" "--lsp" "--stdio"))
+  :activation-fn (lsp-activate-on "typescript")
+  :server-id 'tsc-ls))
+
+(add-hook 'typescript-ts-base-mode-hook #'lsp)
+(add-hook 'typescript-ts-base-mode-hook #'prettier-mode)
+
+;; Remove lsp modes lsp-signature-previous and lsp-signature-next commands
+;; (which seem to walk through overloaded function signatures while typing)
+;; because I use M-p and M-n for jumping to the prev/next same symbol.
+(keymap-unset lsp-signature-mode-map "M-p")
+(keymap-unset lsp-signature-mode-map "M-n")
